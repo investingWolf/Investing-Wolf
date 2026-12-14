@@ -485,7 +485,7 @@ span[data-lang].active{display:inline;}
     <a href="#services"><span data-lang="en" class="active">Services</span><span data-lang="cs">Služby</span></a>
     <a href="#insights"><span data-lang="en" class="active">Insights</span><span data-lang="cs">Přehledy</span></a>
     <a href="#partners"><span data-lang="en" class="active">Partners</span><span data-lang="cs">Partneři</span></a>
-    <a href="#scholarship"><span data-lang="en" class="active">Scholarship</span><span data-lang="cs">Stipendium</span></a><a href="#contact"><span data-lang="en" class="active">Contact</span><span data-lang="cs">Kontakt</span></a>
+    <a href="#scholarship"><span data-lang="en" class="active">Scholarship</span><span data-lang="cs">Stipendium</span></a><a href="projekty.html"><span data-lang="en" class="active">Projects &amp; Markets</span><span data-lang="cs">Projekty a trhy</span></a><a href="#contact"><span data-lang="en" class="active">Contact</span><span data-lang="cs">Kontakt</span></a>
   </div>
   <div class="nav-right">
     <div class="lang-sw">
@@ -501,6 +501,13 @@ span[data-lang].active{display:inline;}
     </button>
   </div>
 </nav>
+<style>#iwTicker{position:fixed;top:72px;left:0;right:0;z-index:199;height:46px;overflow:hidden;background:rgba(6,6,6,0.95);border-bottom:1px solid rgba(201,168,76,0.15);}.hero{padding-top:176px!important;}</style>
+<div id="iwTicker">
+  <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+  {"symbols":[{"proName":"BITSTAMP:BTCUSD","title":"Bitcoin"},{"proName":"BITSTAMP:ETHUSD","title":"Ethereum"},{"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},{"proName":"FOREXCOM:NSXUSD","title":"Nasdaq 100"},{"proName":"NASDAQ:SPCX","title":"SpaceX"},{"proName":"NASDAQ:AAPL","title":"Apple"},{"proName":"NASDAQ:NVDA","title":"Nvidia"},{"proName":"TVC:USOIL","title":"WTI"},{"proName":"OANDA:XAUUSD","title":"Gold"},{"proName":"NYSE:BRK.B","title":"Berkshire"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"adaptive","colorTheme":"dark","locale":"en"}
+  </script></div>
+</div>
 
 <div class="mobile-menu" id="mobileMenu">
   <a href="#about" onclick="toggleMobileMenu()"><span data-lang="en" class="active">About</span><span data-lang="cs">O nás</span></a>
@@ -510,6 +517,7 @@ span[data-lang].active{display:inline;}
   <a href="#insights" onclick="toggleMobileMenu()"><span data-lang="en" class="active">Insights</span><span data-lang="cs">Přehledy</span></a>
   <a href="#partners" onclick="toggleMobileMenu()"><span data-lang="en" class="active">Partners</span><span data-lang="cs">Partneři</span></a>
   <a href="#scholarship" onclick="toggleMobileMenu()"><span data-lang="en" class="active">Scholarship</span><span data-lang="cs">Stipendium</span></a>
+  <a href="projekty.html"><span data-lang="en" class="active">Projects &amp; Markets</span><span data-lang="cs">Projekty a trhy</span></a>
   <a href="#contact" onclick="toggleMobileMenu()"><span data-lang="en" class="active">Contact</span><span data-lang="cs">Kontakt</span></a>
 </div>
 
@@ -725,7 +733,7 @@ span[data-lang].active{display:inline;}
         <span class="inv-icon">🚀</span>
         <span class="inv-cat"><span data-lang="en" class="active">Private · Pre-IPO</span><span data-lang="cs">Soukromé · Pre-IPO</span></span>
         <div class="inv-title"><span data-lang="en" class="active">Ventures & Startups</span><span data-lang="cs">Startupy a projekty</span></div>
-        <p class="inv-items">SpaceX · Colossal Biosciences · Kraken · AI Companies · <span data-lang="en" class="active">Private company shares</span><span data-lang="cs">Podíly v soukromých firmách</span> · StartUp <span data-lang="en" class="active">portfolio</span><span data-lang="cs">portfolio</span></p>
+        <p class="inv-items">Colossal Biosciences · Kraken · AI Companies · <span data-lang="en" class="active">Private company shares</span><span data-lang="cs">Podíly v soukromých firmách</span> · StartUp <span data-lang="en" class="active">portfolio</span><span data-lang="cs">portfolio</span></p>
         <div class="inv-value">£1.32B+ <span data-lang="en" class="active">Private</span><span data-lang="cs">Soukromé</span></div>
       </div>
       <!-- Real Estate -->
@@ -850,8 +858,8 @@ span[data-lang].active{display:inline;}
       <div class="svc-card">
         <span class="svc-num">03</span>
         <div class="svc-title"><span data-lang="en" class="active">Private Equity</span><span data-lang="cs">Private equity</span></div>
-        <p class="svc-desc"><span data-lang="en" class="active">Access to pre-IPO positions in SpaceX, Kraken, Colossal Biosciences and AI companies. £1.3B+ in private holdings unavailable to retail investors, opened exclusively for Investing Wolf clients.</span><span data-lang="cs">Přístup k pre-IPO pozicím v SpaceX, Kraken, Colossal Biosciences a AI společnostech. £1,3 mld+ v soukromých podílech nedostupných retailovým investorům.</span></p>
-        <span class="svc-tag">SpaceX · Kraken · AI</span>
+        <p class="svc-desc"><span data-lang="en" class="active">Access to pre-IPO positions in Kraken, Colossal Biosciences and AI companies. £1.3B+ in private holdings unavailable to retail investors, opened exclusively for Investing Wolf clients.</span><span data-lang="cs">Přístup k pre-IPO pozicím v Kraken, Colossal Biosciences a AI společnostech. £1,3 mld+ v soukromých podílech nedostupných retailovým investorům.</span></p>
+        <span class="svc-tag">Kraken · Colossal · AI</span>
       </div>
       <div class="svc-card">
         <span class="svc-num">04</span>
@@ -1483,7 +1491,7 @@ span[data-lang].active{display:inline;}
       </div>
       <div class="insight-card">
         <span class="insight-date"><span data-lang="en" class="active">Private Equity</span><span data-lang="cs">Private equity</span></span>
-        <h3>SpaceX, Kraken, Colossal Biosciences</h3>
+        <h3>Kraken, Colossal Biosciences</h3>
         <p><span data-lang="en" class="active">Select private-market positions in category-defining companies, accessed through direct relationships and structured to align with a multi-year value creation timeline.</span><span data-lang="cs">Vybrané pozice na soukromých trzích ve firmách definujících svou kategorii, se strukturou odpovídající víceletému horizontu tvorby hodnoty.</span></p>
       </div>
     </div>
@@ -1740,7 +1748,7 @@ span[data-lang].active{display:inline;}
         <a href="#portfolio">Portfolio</a>
         <a href="#investments"><span data-lang="en" class="active">Investments</span><span data-lang="cs">Investice</span></a>
         <a href="#services"><span data-lang="en" class="active">Services</span><span data-lang="cs">Služby</span></a>
-        <a href="#scholarship"><span data-lang="en" class="active">Scholarship</span><span data-lang="cs">Stipendium</span></a><a href="#contact"><span data-lang="en" class="active">Contact</span><span data-lang="cs">Kontakt</span></a>
+        <a href="#scholarship"><span data-lang="en" class="active">Scholarship</span><span data-lang="cs">Stipendium</span></a><a href="projekty.html"><span data-lang="en" class="active">Projects &amp; Markets</span><span data-lang="cs">Projekty a trhy</span></a><a href="#contact"><span data-lang="en" class="active">Contact</span><span data-lang="cs">Kontakt</span></a>
         <a href="https://www.instagram.com/wolf_global_holdings" target="_blank" rel="noopener">Instagram</a>
       </div>
     </div>
