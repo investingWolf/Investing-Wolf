@@ -183,6 +183,7 @@ const SHEET_CSV_URL = '';
    ===================================================================== */
 const CALENDLY_URL = '';   /* odkaz na tvůj Calendly, např. 'https://calendly.com/investingwolf/30min' */
 const VIDEO_URL    = 'video-vaclav.mp4';   /* úvodní video: soubor 'video-vaclav.mp4' nebo odkaz YouTube */
+const ETORO_URL = '';   /* tvůj partnerský odkaz / profil Popular Investor na eToro – po vyplnění se zobrazí tlačítko */
 const BROCHURE = { cs:'brozura-investing-wolf.pdf', en:'brochure-investing-wolf.pdf' };
 /* Komentáře k trhům – nejnovější nahoru */
 const COMMENTARY = [
@@ -556,6 +557,7 @@ html{scroll-padding-top:130px;}
     <p class="lead" data-lang="en">Live prices and charts by asset class. Choose an area, then a specific instrument. Data updates automatically.</p>
     <div class="mk-tabs" id="mkGroups"></div>
     <div class="mk-banner" id="mkBanner"></div>
+    <div id="etoroBox"></div>
     <div class="mk-tabs" id="mkTabs" style="margin-top:22px"></div>
     <div class="mk-info"><div class="tradingview-widget-container" id="tvInfo"></div></div>
     <div class="mk-main"><div class="tradingview-widget-container" id="tvMain" style="height:100%;width:100%"></div></div>
@@ -788,6 +790,7 @@ const T = {
   daysLeft:{cs:'Zbývá dní',en:'Days left'}, closes:{cs:'Uzavření výběru',en:'Round closes'}, min:{cs:'Minimální investice',en:'Minimum investment'}, opened:{cs:'Otevřeno',en:'Opened'},
   detail:{cs:'Detail projektu',en:'Project details'}, interest:{cs:'Mám zájem',en:"I'm interested"},
   general:{cs:'Obecný zájem / další otevřený projekt',en:'General interest / next open project'},
+  company:{cs:'Investice do Investing Wolf (portfolio firmy)',en:'Investment in Investing Wolf (company portfolio)'},
   none:{cs:'Nové projekty právě připravujeme. Pošlete nám zájem a ozveme se, jakmile otevřeme další projekt.',en:'New projects are being prepared. Send us your interest and we will contact you when the next project opens.'},
   steps:[[{cs:'Pošlete zájem formulářem',en:'Send your interest'},{cs:'Vyberte projekt a napište přesnou částku, kterou zvažujete.',en:'Choose a project and enter the exact amount you are considering.'}],[{cs:'Ozveme se vám',en:'We contact you'},{cs:'Probereme s vámi projekt, vaše otázky a to, zda pro vás účast dává smysl.',en:'We discuss the project, your questions and whether participation makes sense for you.'}],[{cs:'Dokumenty k projektu',en:'Project documents'},{cs:'Dostanete podrobné podklady a podmínky v písemné podobě, abyste se mohli rozhodnout na základě dat.',en:'You receive detailed materials and terms in writing so you can decide based on data.'}],[{cs:'Rozhodnutí je na vás',en:'The decision is yours'},{cs:'Teprve po prostudování dokumentů se rozhodnete. Účast se potvrzuje písemně, před jakoukoliv platbou.',en:'Only after reviewing the documents do you decide. Participation is confirmed in writing before any payment.'}]],
   faq:[
@@ -854,7 +857,7 @@ function render(){
   document.getElementById('stOpen').textContent=open.length;
   document.getElementById('stMin').textContent=money(MIN_INVESTMENT,CURRENCY_DEFAULT);
   const fp=document.getElementById('fProject'), pv=fp.value;
-  fp.innerHTML=`<option value="general">${t(T.general)}</option>`+open.map(p=>`<option value="${p.id}">${esc(t(p.title))}</option>`).join('');
+  fp.innerHTML=`<option value="general">${t(T.general)}</option><option value="company">${t(T.company)}</option>`+open.map(p=>`<option value="${p.id}">${esc(t(p.title))}</option>`).join('');
   if(pv) fp.value=pv;
 }
 function renderStatic(){
@@ -876,7 +879,7 @@ function setLang(l){
   renderStatic(); render(); renderMarkets(); renderOverview(); if(typeof renderExtras==='function') renderExtras(); initReveal();
 }
 function pick(id){ track('click_interest',{project:id}); document.getElementById('fProject').value=id; const p=PROJECTS.find(x=>x.id===id); if(p) document.getElementById('fCur').value={EUR:'EUR €',USD:'USD $',GBP:'GBP £',CZK:'CZK Kč'}[p.currency||CURRENCY_DEFAULT]; document.getElementById('zajem').scrollIntoView({behavior:'smooth'}); }
-function projectName(){ const v=document.getElementById('fProject').value; const p=PROJECTS.find(x=>x.id===v); return p?t(p.title):t(T.general); }
+function projectName(){ const v=document.getElementById('fProject').value; if(v==='company') return t(T.company); const p=PROJECTS.find(x=>x.id===v); return p?t(p.title):t(T.general); }
 async function sendForm(e){
   e.preventDefault(); const f=e.target;
   const fd=new FormData(f); fd.set('project',projectName());
@@ -999,6 +1002,7 @@ async function loadSheet(){
     PROJECTS.length=0; PROJECTS.push(...list); render();
   }catch(e){}
 }
+function pickCompany(){ track('click_interest',{project:'company'}); document.getElementById('fProject').value='company'; document.getElementById('fCur').value='EUR €'; document.getElementById('zajem').scrollIntoView({behavior:'smooth'}); }
 function openDetail(id){
   const p=PROJECTS.find(x=>x.id===id); if(!p) return; const c=p.currency||CURRENCY_DEFAULT, st=statusOf(p);
   const pct=p.target?Math.min(100,Math.round(p.raised/p.target*100)):0;
@@ -1060,6 +1064,9 @@ function renderOverview(){
 }
 function renderExtras(){
   const cs=LANG==='cs';
+  const eb=document.getElementById('etoroBox');
+  const cbox = `<div class="reg" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div style="flex:1;min-width:240px"><h4 style="margin:0 0 6px">${cs?'Investice do Investing Wolf':'Invest in Investing Wolf'}</h4><p>${cs?'Investujete do společnosti Investing Wolf na základě písemné smlouvy. O konkrétních investicích do akcií, kryptoměn, ropy a dalších aktiv rozhoduje Investing Wolf; cenné papíry drží firma na své jméno a vaše práva vyplývají ze smlouvy.':'You invest in Investing Wolf under a written contract. Investing Wolf decides on specific investments in stocks, crypto, oil and other assets; securities are held in the company’s name and your rights arise from the contract.'}</p><p style="font-size:0.75rem;color:var(--white-dim);margin-top:6px">${cs?'Kapitál je v ohrožení. Žádný výnos není zaručen. Investing Wolf není regulovaným poskytovatelem investičních služeb.':'Your capital is at risk. No return is guaranteed. Investing Wolf is not a regulated provider of investment services.'}</p></div><button class="btn btn-gold" onclick="pickCompany()">${cs?'Mám zájem':'I’m interested'}</button></div>`;
+  if(eb) eb.innerHTML = cbox + (ETORO_URL ? `<div class="reg" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div style="flex:1;min-width:240px"><h4 style="margin:0 0 6px">${cs?'Chcete investovat do akcií, ropy nebo kryptoměn?':'Want to invest in stocks, oil or crypto?'}</h4><p>${cs?'Kopírujte naše portfolio na regulované platformě eToro – na vlastním účtu, pod vlastní kontrolou. Investing Wolf je partnerem eToro a může za doporučení obdržet odměnu.':'Copy our portfolio on the regulated eToro platform – in your own account, under your own control. Investing Wolf is an eToro partner and may receive a fee for referrals.'}</p><p style="font-size:0.75rem;color:var(--white-dim);margin-top:6px">${cs?'Kapitál je v ohrožení. Minulá výkonnost není zárukou budoucích výsledků.':'Your capital is at risk. Past performance is not an indication of future results.'}</p></div><a class="btn btn-gold" href="${esc(ETORO_URL)}" target="_blank" rel="noopener sponsored" onclick="track('etoro_click')">${cs?'Kopírovat portfolio na eToro':'Copy our portfolio on eToro'}</a></div>` : '');
   const calBtn = CALENDLY_URL ? `<a class="btn btn-line" href="${esc(CALENDLY_URL)}" target="_blank" rel="noopener" onclick="track('book_call')">${cs?'Domluvit hovor':'Book a call'}</a>` : `<button type="button" class="btn btn-line" onclick="openCall()">${cs?'Domluvit hovor':'Book a call'}</button>`;
   const cb=document.getElementById('calBox'); if(cb) cb.innerHTML = calBtn ? `<div class="btn-row" style="margin:6px 0 10px">${calBtn}</div>` : '';
   const c2=document.getElementById('calBtn2'); if(c2) c2.innerHTML = calBtn;
