@@ -687,24 +687,23 @@ span[data-lang].active{display:inline;}
           <th><span data-lang="en" class="active">Name</span><span data-lang="cs">Název</span></th>
           <th><span data-lang="en" class="active">Value</span><span data-lang="cs">Hodnota</span></th>
           <th>%</th>
-          <th><span data-lang="en" class="active">Return</span><span data-lang="cs">Výnos</span></th>
         </tr>
       </thead>
       <tbody>
-        <tr><td class="ticker">BRK/A</td><td>Berkshire Hathaway</td><td class="val">£1,193,955,655</td><td>15.09%</td><td class="ret-pos">+0.11%</td></tr>
-        <tr><td class="ticker">HOTELS</td><td><span data-lang="en" class="active">Investment in Hotels</span><span data-lang="cs">Investice do hotelů</span></td><td class="val">£900,000,000</td><td>11.37%</td><td>—</td></tr>
-        <tr><td class="ticker">PRIVATE / IPO</td><td>SpaceX (Nasdaq: SPCX) · Colossal · Kraken</td><td class="val">£720,000,000</td><td>9.10%</td><td>—</td></tr>
-        <tr><td class="ticker">BTC</td><td>Bitcoin (10,000 coins)</td><td class="val">£596,908,693</td><td>7.54%</td><td class="ret-neg">-22.77%</td></tr>
-        <tr><td class="ticker">STARTUP</td><td><span data-lang="en" class="active">StartUp Shares</span><span data-lang="cs">StartUp podíly</span></td><td class="val">£600,000,000</td><td>7.58%</td><td>—</td></tr>
-        <tr><td class="ticker">GOLD</td><td><span data-lang="en" class="active">Gold Mines</span><span data-lang="cs">Zlaté doly</span></td><td class="val">£582,000,000</td><td>7.35%</td><td>—</td></tr>
-        <tr><td class="ticker">LLY</td><td>Eli Lilly & Co</td><td class="val">£500,468,314</td><td>6.32%</td><td class="ret-pos">+24.58%</td></tr>
-        <tr><td class="ticker">RE</td><td><span data-lang="en" class="active">Real Estate (US/UK/Dubai)</span><span data-lang="cs">Nemovitosti</span></td><td class="val">£400,000,000</td><td>5.05%</td><td>—</td></tr>
-        <tr><td class="ticker">WMT</td><td>Walmart Inc</td><td class="val">£202,161,423</td><td>2.55%</td><td class="ret-pos">+48.77%</td></tr>
-        <tr><td class="ticker">MA</td><td>Mastercard Inc</td><td class="val">£223,693,605</td><td>2.83%</td><td class="ret-neg">-1.14%</td></tr>
-        <tr><td class="ticker">ETH</td><td>Ethereum (90,000 coins)</td><td class="val">£158,072,349</td><td>2.00%</td><td class="ret-pos">+13.32%</td></tr>
-        <tr><td class="ticker">AVGO</td><td>Broadcom Inc</td><td class="val">£153,822,408</td><td>1.94%</td><td class="ret-pos">+4.87%</td></tr>
-        <tr><td class="ticker">BONDS</td><td><span data-lang="en" class="active">Bonds (Ukraine, Australia, Egypt, Laos)</span><span data-lang="cs">Dluhopisy</span></td><td class="val">£270,000,000</td><td>3.41%</td><td>—</td></tr>
-        <tr><td class="ticker">APT</td><td><span data-lang="en" class="active">Apartments (USA/London/Dubai/Georgia)</span><span data-lang="cs">Byty</span></td><td class="val">£140,000,000</td><td>1.77%</td><td>—</td></tr>
+        <tr><td class="ticker">BRK/A</td><td>Berkshire Hathaway</td><td class="val">£1,193,955,655</td><td class="pct">15.09%</td></tr>
+        <tr><td class="ticker">HOTELS</td><td><span data-lang="en" class="active">Investment in Hotels</span><span data-lang="cs">Investice do hotelů</span></td><td class="val">£900,000,000</td><td class="pct">11.37%</td></tr>
+        <tr><td class="ticker">PRIVATE / IPO</td><td>SpaceX (Nasdaq: SPCX) · Colossal · Kraken</td><td class="val">£720,000,000</td><td class="pct">9.10%</td></tr>
+        <tr><td class="ticker">BTC</td><td>Bitcoin (10,000 coins)</td><td class="val" id="valBTC" data-coins="10000">£596,908,693</td><td class="pct">7.54%</td></tr>
+        <tr><td class="ticker">STARTUP</td><td><span data-lang="en" class="active">StartUp Shares</span><span data-lang="cs">StartUp podíly</span></td><td class="val">£600,000,000</td><td class="pct">7.58%</td></tr>
+        <tr><td class="ticker">GOLD</td><td><span data-lang="en" class="active">Gold Mines</span><span data-lang="cs">Zlaté doly</span></td><td class="val">£582,000,000</td><td class="pct">7.35%</td></tr>
+        <tr><td class="ticker">LLY</td><td>Eli Lilly & Co</td><td class="val">£500,468,314</td><td class="pct">6.32%</td></tr>
+        <tr><td class="ticker">RE</td><td><span data-lang="en" class="active">Real Estate (US/UK/Dubai)</span><span data-lang="cs">Nemovitosti</span></td><td class="val">£400,000,000</td><td class="pct">5.05%</td></tr>
+        <tr><td class="ticker">WMT</td><td>Walmart Inc</td><td class="val">£202,161,423</td><td class="pct">2.55%</td></tr>
+        <tr><td class="ticker">MA</td><td>Mastercard Inc</td><td class="val">£223,693,605</td><td class="pct">2.83%</td></tr>
+        <tr><td class="ticker">ETH</td><td>Ethereum (90,000 coins)</td><td class="val" id="valETH" data-coins="90000">£158,072,349</td><td class="pct">2.00%</td></tr>
+        <tr><td class="ticker">AVGO</td><td>Broadcom Inc</td><td class="val">£153,822,408</td><td class="pct">1.94%</td></tr>
+        <tr><td class="ticker">BONDS</td><td><span data-lang="en" class="active">Bonds (Ukraine, Australia, Egypt, Laos)</span><span data-lang="cs">Dluhopisy</span></td><td class="val">£270,000,000</td><td class="pct">3.41%</td></tr>
+        <tr><td class="ticker">APT</td><td><span data-lang="en" class="active">Apartments (USA/London/Dubai/Georgia)</span><span data-lang="cs">Byty</span></td><td class="val">£140,000,000</td><td class="pct">1.77%</td></tr>
       </tbody>
     </table>
   </div>
@@ -1985,6 +1984,26 @@ setInterval(fetchBTC, 60000);
 </script>
 
 
+<script>
+/* Live value of BTC/ETH holdings in the portfolio table (coins x live GBP price) */
+(function(){
+  var btc=document.getElementById('valBTC'), eth=document.getElementById('valETH'); if(!btc||!eth) return;
+  function num(td){return +td.textContent.replace(/[^0-9.]/g,'');}
+  var rows=[].slice.call(document.querySelectorAll('.portfolio-table tbody tr'));
+  var first=rows[0], base=num(first.querySelector('.val'))/(parseFloat(first.querySelector('.pct').textContent)/100); // implied total AUM
+  var oldB=num(btc), oldE=num(eth);
+  function upd(){
+    fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=gbp').then(function(r){return r.json();}).then(function(d){
+      if(!d||!d.bitcoin||!d.ethereum) return;
+      var nb=Math.round(btc.dataset.coins*d.bitcoin.gbp), ne=Math.round(eth.dataset.coins*d.ethereum.gbp);
+      var total=base-oldB-oldE+nb+ne;
+      btc.textContent='£'+nb.toLocaleString('en-GB'); eth.textContent='£'+ne.toLocaleString('en-GB');
+      rows.forEach(function(r){var v=num(r.querySelector('.val')); r.querySelector('.pct').textContent=(v/total*100).toFixed(2)+'%';});
+    }).catch(function(){});
+  }
+  upd(); setInterval(upd,120000);
+})();
+</script>
 <script>
 function toggleFaq(btn) {
   const item = btn.parentElement;
