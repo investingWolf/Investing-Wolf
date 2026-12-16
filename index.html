@@ -1927,5 +1927,34 @@ if (localStorage.getItem('iw_cookies')) {
 }
 </script>
 
+<!-- Holiday notice: auto-shows 20 Dec 2026 – 5 Jan 2027 -->
+<style>
+#iwHoliday{position:fixed;right:16px;top:132px;z-index:100000;max-width:420px;background:#0d0d0d;border:1px solid rgba(201,168,76,.55);border-radius:10px;padding:16px 40px 16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.55);color:#e8e2d0;font-size:14px;line-height:1.5}
+#iwHoliday[hidden]{display:none!important}
+#iwHoliday strong{display:block;color:#c9a84c;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+#iwHoliday button{position:absolute;top:8px;right:10px;background:none;border:0;color:#c9a84c;font-size:22px;line-height:1;cursor:pointer;padding:4px}
+@media(max-width:600px){#iwHoliday{left:10px;right:10px;top:128px;max-width:none;font-size:13px}}
+</style>
+<div id="iwHoliday" role="status" hidden>
+  <button type="button" aria-label="Zavřít / Close" onclick="iwHolClose()">×</button>
+  <div class="hol-cs"><strong>Provoz o svátcích</strong>Od 20. 12. 2026 do 5. 1. 2027 fungují Investing Wolf Limited a Investing Wolf LLC v omezeném provozu. Žádosti přijímáme i nadále, odpověď může trvat déle než obvykle. Děkujeme za pochopení a přejeme klidné svátky.</div>
+  <div class="hol-en"><strong>Holiday hours</strong>From 20 December 2026 to 5 January 2027, Investing Wolf Limited and Investing Wolf LLC operate with limited service. We continue to accept requests, but replies may take longer than usual. Thank you for your understanding and happy holidays.</div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('iwHoliday'); if(!el) return;
+  var start=new Date('2026-12-20T00:00:00+01:00'), end=new Date('2027-01-06T00:00:00+01:00'), now=new Date();
+  var force=/[?&]hol=1/.test(location.search), closed=false;
+  try{closed=sessionStorage.getItem('iw_hol_closed')==='1';}catch(e){}
+  if(!force && (now<start||now>=end||closed)) return;
+  function sync(){var cs=!!document.querySelector('[data-lang="cs"].active');
+    el.querySelector('.hol-cs').style.display=cs?'block':'none';
+    el.querySelector('.hol-en').style.display=cs?'none':'block';}
+  sync(); document.addEventListener('click',function(){setTimeout(sync,50);});
+  el.hidden=false;
+  window.iwHolClose=function(){el.hidden=true;try{sessionStorage.setItem('iw_hol_closed','1');}catch(e){}};
+})();
+</script>
+
 </body>
 </html>
