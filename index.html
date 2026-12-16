@@ -1484,6 +1484,33 @@ span[data-lang].active{display:inline;}
 
 <div class="hr"></div>
 
+<script>
+/* Weekly market commentary -> homepage Insights (data: commentary.json) */
+(function(){
+  var grid=document.querySelector('#insights .insights-grid'); if(!grid) return;
+  var MCS=['ledna','února','března','dubna','května','června','července','srpna','září','října','listopadu','prosince'];
+  var MEN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function esc(x){return String(x||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function cut(x,n){x=String(x||'').replace(/\s+/g,' ').trim();return x.length>n?x.slice(0,x.lastIndexOf(' ',n))+'…':x;}
+  function cur(){return document.querySelector('[data-lang="cs"].active')?'cs':'en';}
+  fetch('commentary.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[];}).then(function(list){
+    if(!Array.isArray(list)||!list.length) return;
+    var L=cur(), items=list.slice(0,3);
+    var html=items.map(function(c){
+      var d=new Date(c.date+'T12:00:00'), dcs=d.getDate()+'. '+MCS[d.getMonth()]+' '+d.getFullYear(), den=d.getDate()+' '+MEN[d.getMonth()]+' '+d.getFullYear();
+      function sp(cs,en){return '<span data-lang="en"'+(L==='en'?' class="active"':'')+'>'+en+'</span><span data-lang="cs"'+(L==='cs'?' class="active"':'')+'>'+cs+'</span>';}
+      return '<a class="insight-card" href="projekty.html#komentare" style="text-decoration:none;display:block">'
+        +'<span class="insight-date">'+sp('Týdenní komentář · '+dcs,'Weekly commentary · '+den)+'</span>'
+        +'<h3>'+sp(esc(c.title&&c.title.cs),esc(c.title&&c.title.en))+'</h3>'
+        +'<p>'+sp(esc(cut(c.text&&c.text.cs,220)),esc(cut(c.text&&c.text.en,220)))+'</p>'
+        +'<p style="margin-top:16px;color:var(--gold);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase">'+sp('Číst celý komentář →','Read full commentary →')+'</p></a>';
+    }).join('');
+    var old=[].slice.call(grid.children);
+    grid.insertAdjacentHTML('afterbegin',html);
+    old.slice(Math.max(0,3-items.length)).forEach(function(n){n.remove();});
+  }).catch(function(){});
+})();
+</script>
 <!-- CASE STUDIES -->
 <div id="case-studies" class="section-dark">
   <div class="section-dark-inner">

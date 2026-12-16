@@ -188,14 +188,9 @@ const VIDEO_URL    = 'video-vaclav.mp4';   /* úvodní video: soubor 'video-vacl
 const ETORO_URL = '';   /* tvůj partnerský odkaz / profil Popular Investor na eToro – po vyplnění se zobrazí tlačítko */
 const BROCHURE = { cs:'brozura-investing-wolf.pdf', en:'brochure-investing-wolf.pdf' };
 /* Komentáře k trhům – nejnovější nahoru */
-const COMMENTARY = [
-  /* { date:'RRRR-MM-DD', title:{cs:'Nadpis',en:'Title'}, text:{cs:'Text…',en:'Text…'} }, – nejnovější nahoru */
-  { date:'2026-12-14',
-    title:{ cs:'Týden 7.–11. prosince: Fed, výprodej akcií a návrat Bitcoinu', en:'Week of 7–11 December: the Fed, an equity sell-off and Bitcoin’s rebound' },
-    text:{
-      cs:'Akcie: Americké indexy zažily jeden z nejslabších týdnů roku. S&P 500 za týden ztratil 3,2 %, Dow Jones 3,5 % a Nasdaq 2,5 %, hlavně kvůli prudkému čtvrtečnímu propadu. V pátek trhy část ztrát vrátily díky technologickým titulům.\n\nFed: Trh před posledním letošním zasedáním počítal téměř jistě se zvýšením sazeb o 0,25 bodu a centrální banka dala najevo, že sazby mohou zůstat vyšší delší dobu. To tlačí na dražší úvěry i na rizikovější aktiva.\n\nBitcoin: Po propadu pod 41 000 USD o víkendu 5.–6. prosince, nejníže od začátku roku 2024, se BTC vrátil nad 51 000 USD. Od začátku roku je však stále výrazně v minusu a z ETF fondů dál odtékají peníze.\n\nRopa a zlato: Brent klesl pod 90 USD za barel kvůli obavám z přebytku nabídky. Zlato se drželo kolem 3 700–3 800 USD za unci, po signálech Fedu ale ztratilo.\n\nNáš pohled: Volatilita zůstává vysoká. Držíme se dlouhodobého horizontu, diverzifikace a reálných aktiv. Nejde o investiční doporučení.',
-      en:'Equities: US indices had one of their weakest weeks of the year. The S&P 500 lost 3.2% on the week, the Dow 3.5% and the Nasdaq 2.5%, driven mainly by a sharp sell-off on Thursday. Markets recovered part of the losses on Friday, led by technology.\n\nThe Fed: Ahead of the final meeting of the year, markets priced a near-certain 0.25-point rate hike, and the central bank signalled that rates could stay higher for longer, weighing on borrowing costs and riskier assets.\n\nBitcoin: After falling below $41,000 over the weekend of 5–6 December, its lowest level since early 2024, BTC climbed back above $51,000. It remains sharply down for the year, and ETF outflows continue.\n\nOil and gold: Brent fell below $90 a barrel on oversupply concerns. Gold held around $3,700–3,800 an ounce but slipped after the Fed’s signals.\n\nOur view: Volatility remains high. We stay focused on a long-term horizon, diversification and real assets. This is not investment advice.' } }
-];
+/* Komentáře k trhům se načítají ze souboru commentary.json (nejnovější nahoře):
+   [ { "date":"RRRR-MM-DD", "title":{"cs":"…","en":"…"}, "text":{"cs":"…","en":"…"} } ] */
+let COMMENTARY = [];
 
 const CONTACT = {
   email: 'investingwolf@investingwolfgroup.com',
@@ -1080,10 +1075,14 @@ function renderExtras(){
       vb.innerHTML = id ? (consentOK() ? `<iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:18px" src="https://www.youtube-nocookie.com/embed/${id}" allowfullscreen loading="lazy"></iframe>` : `<a class="btn btn-gold" href="${esc(VIDEO_URL)}" target="_blank" rel="noopener">${cs?'Přehrát video':'Play video'}</a>`) : '';
     } else vb.innerHTML=`<video src="${esc(VIDEO_URL)}" poster="video-poster.jpg" controls playsinline preload="none" style="width:100%;border-radius:18px;border:1px solid var(--border)"></video>`;
   }
+  renderCommentary();
+}
+function renderCommentary(){
   const sec=document.getElementById('komentare');
   if(sec){ sec.hidden=!COMMENTARY.length;
     document.getElementById('cmList').innerHTML=COMMENTARY.map(c=>`<div class="reg"><p style="color:var(--gold);font-size:0.8rem">${date(c.date)}</p><h4>${esc(t(c.title))}</h4><p style="white-space:pre-line">${esc(t(c.text))}</p></div>`).join(''); }
 }
+fetch('commentary.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(d=>{ if(Array.isArray(d)){ COMMENTARY=d; try{renderCommentary();}catch(e){} } }).catch(()=>{});
 async function sendBrochure(e){
   e.preventDefault(); const f=e.target, o=document.getElementById('brOk');
   try{ const r=await fetch(CONTACT.formspree,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}); if(!r.ok) throw 0; }catch(err){}
