@@ -674,7 +674,7 @@ span[data-lang].active{display:inline;}
       <div class="chart-box">
         <div class="chart-title"><span data-lang="en" class="active">Top Holdings Performance</span><span data-lang="cs">Výkonnost top pozic</span></div>
         <div class="chart-sub"><span data-lang="en" class="active">12-month price change · live market data</span><span data-lang="cs">Změna ceny za 12 měsíců · živá tržní data</span></div>
-        <div id="tvHoldings" class="tradingview-widget-container" style="height:460px;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>
+        <div id="tvHoldings" class="tradingview-widget-container" style="width:100%;overflow:hidden"><div class="tradingview-widget-container__widget"></div></div>
         <p style="margin-top:12px;font-size:0.66rem;color:var(--white-dim);line-height:1.6"><span data-lang="en" class="active">Shows the market price change of listed holdings, not the return of our positions. Hotels, start-ups and private stakes are not publicly traded and are not included.</span><span data-lang="cs">Zobrazuje změnu tržní ceny veřejně obchodovaných pozic, ne výnos našich pozic. Hotely, start-upy a soukromé podíly nejsou veřejně obchodovány, a proto zde nejsou.</span></p>
       </div>
     </div>
@@ -1956,13 +1956,13 @@ new Chart(pieCtx, {
 // LIVE HOLDINGS (TradingView market overview, 12M)
 (function(){
   var box=document.getElementById('tvHoldings'); if(!box) return;
-  var cfg={colorTheme:'dark',dateRange:'12M',showChart:true,locale:'en',largeChartUrl:'',isTransparent:true,showSymbolLogo:true,showFloatingTooltip:true,width:'100%',height:'100%',
+  var cfg={colorTheme:'dark',dateRange:'12M',showChart:true,locale:'en',largeChartUrl:'',isTransparent:true,showSymbolLogo:true,showFloatingTooltip:true,width:'100%',height:(window.innerWidth<700?820:660),
     plotLineColorGrowing:'rgba(201,168,76,1)',plotLineColorFalling:'rgba(239,83,80,1)',gridLineColor:'rgba(201,168,76,0.07)',scaleFontColor:'rgba(122,114,104,1)',
     belowLineFillColorGrowing:'rgba(201,168,76,0.12)',belowLineFillColorFalling:'rgba(239,83,80,0.10)',belowLineFillColorGrowingBottom:'rgba(201,168,76,0)',belowLineFillColorFallingBottom:'rgba(239,83,80,0)',
     symbolActiveColor:'rgba(201,168,76,0.12)',
-    tabs:[{title:'Stocks',symbols:[{s:'NYSE:WMT',d:'Walmart'},{s:'NYSE:BK',d:'BNY'},{s:'NYSE:MCB',d:'Metropolitan Bank'},{s:'NYSE:JNJ',d:'Johnson & Johnson'},{s:'NYSE:COP',d:'ConocoPhillips'},{s:'NYSE:LLY',d:'Eli Lilly'},{s:'NYSE:CVX',d:'Chevron'},{s:'LSE:LSEG',d:'London Stock Exchange Group'},{s:'NASDAQ:AVGO',d:'Broadcom'},{s:'NYSE:MA',d:'Mastercard'}]},
+    tabs:[{title:'Stocks',symbols:[{s:'NASDAQ:WMT',d:'Walmart'},{s:'NYSE:BK',d:'BNY'},{s:'NYSE:MCB',d:'Metropolitan Bank'},{s:'NYSE:JNJ',d:'Johnson & Johnson'},{s:'NYSE:COP',d:'ConocoPhillips'},{s:'NYSE:LLY',d:'Eli Lilly'},{s:'NYSE:CVX',d:'Chevron'},{s:'LSE:LSEG',d:'London Stock Exchange Group'},{s:'NASDAQ:AVGO',d:'Broadcom'},{s:'NYSE:MA',d:'Mastercard'}]},
           {title:'Crypto',symbols:[{s:'BITSTAMP:BTCUSD',d:'Bitcoin'},{s:'BITSTAMP:ETHUSD',d:'Ethereum'}]}]};
-  function load(){ if(box.dataset.loaded) return; box.dataset.loaded=1;
+  function load(){ if(box.dataset.loaded) return; box.dataset.loaded=1; box.style.height=cfg.height+'px';
     var sc=document.createElement('script'); sc.src='https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js'; sc.async=true; sc.innerHTML=JSON.stringify(cfg); box.appendChild(sc); }
   if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ load(); io.disconnect(); } },{rootMargin:'300px'}); io.observe(box); } else load();
 })();
