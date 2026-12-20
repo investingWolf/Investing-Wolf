@@ -454,6 +454,12 @@ span[data-lang].active{display:inline;}
 @media(max-width:700px){.portfolio-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;max-width:100%}}
 @media(max-width:600px){nav{padding:0 12px}.nav-brand{gap:8px;font-size:.78rem;letter-spacing:.12em}.nav-brand img{width:30px;height:30px}.nav-right{gap:8px}.lang-btn{padding:5px 8px}.nav-cta{padding:8px 10px;letter-spacing:.08em;font-size:.6rem}.hamburger{padding:6px}}
 @media(max-width:380px){.nav-cta{display:none}}
+/* QA 21.12.: nav on one line, cookie bar stacked on mobile */
+.nav-links a{white-space:nowrap}
+@media(max-width:1560px){.nav-links{gap:20px}.nav-links a{letter-spacing:.12em}}
+@media(max-width:1280px){.nav-links{gap:14px}.nav-links a{letter-spacing:.08em;font-size:.62rem}}
+@media(max-width:1180px){.nav-links{display:none!important}.hamburger{display:flex!important}}
+@media(max-width:700px){.cookie-banner{flex-direction:column!important;align-items:stretch!important;padding:18px 20px!important;gap:14px!important}.cookie-text{width:100%;max-width:none!important}.cookie-btns{display:flex;gap:10px;width:100%}.cookie-btns button{flex:1;margin:0!important}}
 .office-review{display:inline-block;margin-top:16px;padding:10px 16px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
 .office-review:hover{background:var(--gold);color:var(--black)}
 @media(max-width:700px){.offices-grid{grid-template-columns:1fr!important}.office-card{padding:28px 20px}.newsletter-box{grid-template-columns:1fr!important;gap:28px!important;padding:32px 20px!important}.newsletter-box>*{min-width:0}.newsletter-form{flex-direction:column}.newsletter-form>*{width:100%;min-width:0}.foot-top{grid-template-columns:1fr!important;gap:32px!important}}
@@ -2066,7 +2072,7 @@ if (localStorage.getItem('iw_cookies')) {
 
 <!-- Holiday notice: auto-shows 20 Dec 2026 – 5 Jan 2027 -->
 <style>
-#iwHoliday{position:fixed;right:16px;top:132px;z-index:100000;max-width:420px;background:#0d0d0d;border:1px solid rgba(201,168,76,.55);border-radius:10px;padding:16px 40px 16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.55);color:#e8e2d0;font-size:14px;line-height:1.5}
+#iwHoliday{position:fixed;right:16px;top:132px;z-index:150;max-width:420px;background:#0d0d0d;border:1px solid rgba(201,168,76,.55);border-radius:10px;padding:16px 40px 16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.55);color:#e8e2d0;font-size:14px;line-height:1.5}
 #iwHoliday[hidden]{display:none!important}
 #iwHoliday strong{display:block;color:#c9a84c;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
 #iwHoliday button{position:absolute;top:8px;right:10px;background:none;border:0;color:#c9a84c;font-size:22px;line-height:1;cursor:pointer;padding:4px}
