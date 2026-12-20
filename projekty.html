@@ -31,7 +31,8 @@ function track(n,p){try{gtag('event',n,p||{});}catch(e){}}</script>
    Data ve formátu RRRR-MM-DD. Částky jen čísla bez mezer.
    ===================================================================== */
 const CURRENCY_DEFAULT = 'EUR';
-const MIN_INVESTMENT = 10000;   /* minimální investice zobrazená na stránce */
+const MIN_INVESTMENT = 10000;   /* nejnižší minimální investice (Investing Wolf Limited) */
+const MIN_CURRENCY = 'USD';     /* LLC: 50 000 USD */
 const PROJECTS = [
   /* DUBAJ – údaje z podkladů developerů (12/2026). Cílová částka = cena vstupní jednotky z PDF, výběr 120 dní. */
   {
@@ -45,7 +46,7 @@ const PROJECTS = [
       en: ['3-bed townhouse from AED 2.65m (197 sqm)', '4-bed townhouse from AED 3.40m (245 sqm)', '4-bed twin villa from AED 4.50m (300 sqm)', '3-bed villa from AED 4.25m, 4-bed from AED 5.00m', 'Payment plan 60/40, 5% down payment', 'Estimated handover Q1 2031'] },
     priceFrom: { cs: '2,65 mil. AED', en: 'AED 2.65m' }, payment: { cs: '60/40, záloha 5 %', en: '60/40, 5% down payment' },
     developer: 'Aldar · Dubai Holding', handover: 'Q1 2031', location: 'Nad Al Sheba, Dubai',
-    target: 2650000, raised: 0, minInvestment: 10000, minCurrency: 'EUR', currency: 'AED', opened: '2026-12-14', closes: '2027-04-13',
+    target: 2650000, raised: 0, minInvestment: 10000, minCurrency: 'USD', currency: 'AED', opened: '2026-12-14', closes: '2027-04-13',
     photos: ['proj-the-grounds-1.jpg','proj-the-grounds-2.jpg','proj-the-grounds-3.jpg']
   },
   {
@@ -59,7 +60,7 @@ const PROJECTS = [
       en: ['1-bed: 736–1,170 sqft, from AED 2,586,000', '2-bed: 1,232–1,529 sqft, from AED 4,377,000', '3-bed: 1,678–1,714 sqft, from AED 6,972,000', 'Payment plan: 10% on booking, 40% during construction, 50% on handover', 'Estimated handover Q4 2030'] },
     priceFrom: { cs: '2 586 000 AED', en: 'AED 2,586,000' }, payment: { cs: '10 / 40 / 50 %', en: '10 / 40 / 50%' },
     developer: 'Beyond (Omniyat)', handover: 'Q4 2030', location: 'Dubai Islands, Dubai',
-    target: 2586000, raised: 0, minInvestment: 10000, minCurrency: 'EUR', currency: 'AED', opened: '2026-12-14', closes: '2027-04-13',
+    target: 2586000, raised: 0, minInvestment: 10000, minCurrency: 'USD', currency: 'AED', opened: '2026-12-14', closes: '2027-04-13',
     photos: ['proj-shione-1.jpg','proj-shione-2.jpg','proj-shione-3.jpg','proj-shione-4.jpg','proj-shione-5.jpg']
   },
   {
@@ -73,7 +74,7 @@ const PROJECTS = [
       en: ['1-bed: 1,031–1,199 sqft, from USD 1,157,249', '2.5-bed: 1,700–2,287 sqft, from USD 1,769,911', '3.5-bed: 2,563–2,945 sqft, from USD 2,423,417', 'Payment plan 60/40: 20% on booking, 40% during construction, 40% on handover', 'Estimated handover Q4 2027'] },
     priceFrom: { cs: '1 157 249 USD', en: 'USD 1,157,249' }, payment: { cs: '60/40', en: '60/40' },
     developer: 'SOL Properties', handover: 'Q4 2027', location: 'Downtown Dubai',
-    target: 1157249, raised: 0, minInvestment: 10000, minCurrency: 'EUR', currency: 'USD', opened: '2026-12-14', closes: '2027-04-13',
+    target: 1157249, raised: 0, minInvestment: 10000, minCurrency: 'USD', currency: 'USD', opened: '2026-12-14', closes: '2027-04-13',
     photos: ['proj-fairmont-1.jpg','proj-fairmont-2.jpg','proj-fairmont-3.jpg','proj-fairmont-4.jpg','proj-fairmont-5.jpg']
   },
   {
@@ -86,7 +87,7 @@ const PROJECTS = [
       cs: ['Pozemek: cca 1\u00a0036 ha, cena 5\u00a0mil. €', 'Modelovaný výkon: 200 MWp (podle návrhu a kapacity sítě)', 'Základní odhad investice: cca 148\u00a0mil. € (rozpětí 111–195\u00a0mil. €)', 'Modelovaná výroba: 340 GWh ročně (rozpětí 320–380 GWh)', 'Provozní náklady: cca 3,2\u00a0mil. € ročně', 'Údaje o nemovitosti nejsou nezávisle ověřené; povolení a připojení k síti mohou projekt zpozdit nebo znemožnit'],
       en: ['Land: approx. 1,036 ha, price €5m', 'Modelled capacity: 200 MWp (subject to design and grid capacity)', 'Base investment estimate: approx. €148m (range €111–195m)', 'Modelled generation: 340 GWh per year (range 320–380 GWh)', 'Operating costs: approx. €3.2m per year', 'Property details not independently verified; permits and grid connection may delay or prevent the project'] },
     developer: 'Investing Wolf Group', location: 'Ciudad Real, Spain',
-    target: 148000000, raised: 55000000, minInvestment: 10000, currency: 'EUR', opened: '2026-12-14', closes: '2027-04-13',
+    target: 148000000, raised: 55000000, minInvestment: 10000, minCurrency: 'USD', currency: 'EUR', opened: '2026-12-14', closes: '2027-04-13',
     photos: ['proj-solar-ciudad-real-1.jpg','proj-solar-ciudad-real-2.jpg']
   },
   {
@@ -96,7 +97,7 @@ const PROJECTS = [
       cs: 'Rezidence u pláže na Dubai Islands navázané na resort Rixos: Beach Residences, Bay Residences a Villa Residences. Podrobnosti připravujeme.',
       en: 'Beachfront residences on Dubai Islands connected to the Rixos resort: Beach Residences, Bay Residences and Villa Residences. Details coming soon.' },
     developer: 'Rixos', location: 'Dubai Islands, Dubai',
-    target: 0, raised: 0, minInvestment: 10000, currency: 'EUR', opened: '2026-12-14', closes: '',
+    target: 0, raised: 0, minInvestment: 10000, minCurrency: 'USD', currency: 'EUR', opened: '2026-12-14', closes: '',
     photos: ['proj-rixos-1.jpg']
   }
 ];
@@ -791,7 +792,7 @@ const T = {
   none:{cs:'Nové projekty právě připravujeme. Pošlete nám zájem a ozveme se, jakmile otevřeme další projekt.',en:'New projects are being prepared. Send us your interest and we will contact you when the next project opens.'},
   steps:[[{cs:'Pošlete zájem formulářem',en:'Send your interest'},{cs:'Vyberte projekt a napište přesnou částku, kterou zvažujete.',en:'Choose a project and enter the exact amount you are considering.'}],[{cs:'Ozveme se vám',en:'We contact you'},{cs:'Probereme s vámi projekt, vaše otázky a to, zda pro vás účast dává smysl.',en:'We discuss the project, your questions and whether participation makes sense for you.'}],[{cs:'Dokumenty k projektu',en:'Project documents'},{cs:'Dostanete podrobné podklady a podmínky v písemné podobě, abyste se mohli rozhodnout na základě dat.',en:'You receive detailed materials and terms in writing so you can decide based on data.'}],[{cs:'Rozhodnutí je na vás',en:'The decision is yours'},{cs:'Teprve po prostudování dokumentů se rozhodnete. Účast se potvrzuje písemně, před jakoukoliv platbou.',en:'Only after reviewing the documents do you decide. Participation is confirmed in writing before any payment.'}]],
   faq:[
-    [{cs:'Jaká je minimální investice?',en:'What is the minimum investment?'},{cs:'Minimální investice je '+MIN_INVESTMENT.toLocaleString('cs-CZ').replace(/\u00a0/g,' ')+' €. U konkrétního projektu může být stanovena jinak a vždy je uvedena přímo u něj.',en:'The minimum investment is '+'€'+MIN_INVESTMENT.toLocaleString('en-GB')+'. A specific project may set a different minimum, always stated with the project.'}],
+    [{cs:'Jaká je minimální investice?',en:'What is the minimum investment?'},{cs:'Minimální investice je 10 000 $ u Investing Wolf Limited (UK) a 50 000 $ u Investing Wolf LLC (USA), případně ekvivalent v jiné měně. U konkrétního projektu může být stanovena jinak a vždy je uvedena přímo u něj.',en:'The minimum investment is $10,000 with Investing Wolf Limited (UK) and $50,000 with Investing Wolf LLC (USA), or the equivalent in another currency. A specific project may set a different minimum, always stated with the project.'}],
     [{cs:'Do kdy výběr běží?',en:'How long does the round run?'},{cs:'U každého projektu je uvedeno datum uzavření výběru a počet zbývajících dní.',en:'Each project shows the closing date and the number of days remaining.'}],
     [{cs:'Jsou uvedené výnosy a návratnost zaručené?',en:'Are returns guaranteed?'},{cs:'Ne. Veškeré údaje vycházejí z předběžných modelů a žádný výnos není zaručen. Investice může vést ke ztrátě části nebo celého kapitálu.',en:'No. All figures are based on preliminary models and no return is guaranteed. You may lose part or all of your capital.'}],
     [{cs:'Co se stane po odeslání formuláře zájmu?',en:'What happens after I send the form?'},{cs:'Odeslání formuláře vás k ničemu nezavazuje. Ozveme se vám, projdeme projekt a pošleme písemné podklady. Účast se vždy potvrzuje osobně a písemně, před jakoukoliv platbou.',en:'Sending the form creates no obligation. We contact you, go through the project and send written materials. Participation is always confirmed personally and in writing, before any payment.'}],
@@ -852,7 +853,7 @@ function render(){
     </article>`;}).join('') : `<p class="empty">${t(T.none)}</p>`;
   const open=PROJECTS.filter(p=>statusOf(p)==='open');
   document.getElementById('stOpen').textContent=open.length;
-  document.getElementById('stMin').textContent=money(MIN_INVESTMENT,CURRENCY_DEFAULT);
+  document.getElementById('stMin').textContent=money(MIN_INVESTMENT,MIN_CURRENCY);
   const fp=document.getElementById('fProject'), pv=fp.value;
   fp.innerHTML=`<option value="general">${t(T.general)}</option><option value="company">${t(T.company)}</option>`+open.map(p=>`<option value="${p.id}">${esc(t(p.title))}</option>`).join('');
   if(pv) fp.value=pv;
@@ -865,7 +866,7 @@ function renderStatic(){
   document.getElementById('contactLine').textContent = LANG==='cs' ? `Žádost přijde na ${CONTACT.email}. WhatsApp zpráva půjde na číslo ${CONTACT.whatsappLabel}.` : `Your request goes to ${CONTACT.email}. WhatsApp messages go to ${CONTACT.whatsappLabel}.`;
   document.getElementById('fName').placeholder = LANG==='cs'?'Např. Jan Novák':'e.g. John Smith';
   document.getElementById('fEmail').placeholder = 'jan@email.cz';
-  document.getElementById('fAmount').placeholder = LANG==='cs'?'Minimálně 10 000, např. 25 000':'Minimum 10,000, e.g. 25,000';
+  document.getElementById('fAmount').placeholder = LANG==='cs'?'Min. 10 000 $ (Limited) / 50 000 $ (LLC)':'Min. $10,000 (Limited) / $50,000 (LLC)';
   document.getElementById('fMsg').placeholder = LANG==='cs'?'Otázka, preferovaný termín hovoru, cokoliv dalšího…':'Question, preferred call time, anything else…';
 }
 function setLang(l){
